@@ -104,7 +104,16 @@ WSGI_APPLICATION = 'siicobs_main.wsgi.application'
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 import dj_database_url
 
-DATABASES = {}
+DATABASES = {
+    'default': {
+        'ENGINE': 'mssql',
+        # ... tus otros parámetros ...
+        'OPTIONS': {
+            'driver': 'ODBC Driver 18 for SQL Server',
+            'extra_params': 'MARS_Connection=Yes;',
+        },
+    }
+}
 
 DATABASES['default'] = dj_database_url.config()
 
