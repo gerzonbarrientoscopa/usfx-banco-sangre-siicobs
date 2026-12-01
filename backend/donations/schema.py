@@ -74,6 +74,8 @@ class DonationFilter(django_filters.FilterSet):
         if ordering is not None:
             ordering_terms = ordering.replace(' ', '').split(',')
             parent = parent.order_by(*ordering_terms)
+        print("[Donaciones] total:", parent.count())
+        print("[Donaciones] filas:", list(parent.values("id", "register_at", "donor_id")))
         return parent
 
 

@@ -140,8 +140,8 @@
       >
         <template slot-scope="scope">
           <el-tooltip :enterable="false" :content="$t('details')" class="item" effect="dark">
-            <el-button v-if="checkPermission(['view_donor'])"  @click="handleEdit(scope.row)" size="mini">
-              <font-awesome-icon icon="align-justify"/>
+            <el-button v-if="checkPermission(['view_donor'])" size="mini" @click="handleEdit(scope.row)">
+              <font-awesome-icon icon="align-justify" />
             </el-button>
           </el-tooltip>
 
@@ -865,7 +865,8 @@ export default {
         }
       ).then(response => {
         const data = response.data
-
+        console.log('[Donaciones] total:', data.donations.totalCount)
+        console.table(data.donations.results)
         this.list = data.donations.results
         this.total = data.donations.totalCount
         this.listLoading = false
