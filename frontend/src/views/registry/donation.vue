@@ -865,8 +865,6 @@ export default {
         }
       ).then(response => {
         const data = response.data
-        console.log('[Donaciones] total:', data.donations.totalCount)
-        console.table(data.donations.results)
         this.list = data.donations.results
         this.total = data.donations.totalCount
         this.listLoading = false
